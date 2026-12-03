@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Use JavaScript inside html</title>
+</head>
+<body>
+    <h1>Use JavaScript inside html</h1>
+    <p id="demo">This is a paragraph.</p>
+    <button type="button" 
+          onclick="document.getElementById('demo').innerHTML = 'Hello JavaScript!'">
+          Click Me
+    </button>
+    <!--Explanation: When the button is clicked, the JavaScript code inside the onclick attribute is executed. It gets the element with id "demo" and changes its innerHTML to "Hello JavaScript!"-->
+</body>
+</html>
