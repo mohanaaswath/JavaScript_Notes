@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>unique cursor · trailing light</title>
+    <style>
+        /* reset & base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b0d15;
+            background-image: radial-gradient(circle at 30% 10%, #1a1f2e 0%, #07090e 90%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, 'Segoe UI', monospace;
+            cursor: none; /* hide default cursor – custom cursor takes over */
+        }
+
+        /* main canvas container – full viewport, but we only need relative context */
+        .stage {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* subtle text – just for context, no interference */
+        .hint {
+            color: rgba(220, 240, 255, 0.25);
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 300;
+            user-select: none;
+            pointer-events: none;
+            animation: softPulse 3s infinite alternate;
+        }
+
+        @keyframes softPulse {
+            0% { opacity: 0.2; letter-spacing: 6px; }
+            100% { opacity: 0.5; letter-spacing: 10px; }
+        }
+
+        /* ----- CUSTOM CURSOR SYSTEM (all elements are fixed, follow mouse) ----- */
+        .cursor-core {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(170, 220, 255, 0.9);
+            box-shadow: 0 0 18px 4px #4fa6ff, 0 0 35px 8px #1e6bff;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.15s ease, height 0.15s ease, background 0.2s ease;
+            will-change: transform, width, height;
+            mix-blend-mode: screen; /* glowing fusion */
+        }
+
+        /* outer ring – elegant, slow rotation */
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 2px solid rgba(140, 210, 255, 0.5);
+            box-shadow: 0 0 25px rgba(70, 160, 255, 0.6), inset 0 0 15px rgba(100, 190, 255, 0.3);
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s ease, height 0.2s ease, border-color 0.2s;
+            will-change: transform, width, height;
+            mix-blend-mode: screen;
+            animation: ringRotate 7s linear infinite;
+        }
+
+        @keyframes ringRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* tiny particles – they form a trail */
+        .trail-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #b0e0ff 10%, #3f8eff 90%);
+            box-shadow: 0 0 20px #3a9eff;
+            pointer-events: none;
+            z-index: 9997;
+            transform: translate(-50%, -50%);
+            will-change: transform, opacity;
+            transition: opacity 0.3s ease;
+            mix-blend-mode: screen;
+        }
+
+        /* an extra decorative sparkle that orbits the cursor? let's add micro stars */
+        .cursor-spark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 16px 3px #a0d0ff, 0 0 30px 8px #4a9eff;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+            opacity: 0.9;
+            will-change: transform;
+        }
+
+        /* small "hands" or crosshair effect – two lines? we can do pseudo but not needed */
+        /* we'll just keep it minimal and glowing */
+
+        /* optional subtle overlay noise for texture */
+        .noise {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 180px 180px;
+            mix-blend-mode: overlay;
+        }
+    </style>
+</head>
+<body>
+    <div class="stage">
+        <div class="hint">✦ unique cursor ✦</div>
+    </div>
+
+    <!-- custom cursor elements (fixed, will be moved via JS) -->
+    <div class="cursor-core" id="cursorCore"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    
+    <!-- dynamic trail container (we will generate dots via js) -->
+    <div id="trailContainer"></div>
+
+    <!-- extra micro spark (orbiting effect) -->
+    <div class="cursor-spark" id="cursorSpark"></div>
+
+    <div class="noise"></div>
+
+    <script>
+        (function() {
+            // ----- elements -----
+            const core = document.getElementById('cursorCore');
+            const ring = document.getElementById('cursorRing');
+            const spark = document.getElementById('cursorSpark');
+            const trailContainer = document.getElementById('trailContainer');
+
+            // ----- configuration -----
+            const TRAIL_LENGTH = 14;          // number of trailing dots
+            const TRAIL_LIFETIME = 380;        // ms before fade start
+            const FADE_DURATION = 220;         // ms fade out
+
+            // ----- state -----
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+
+            // smoothed values (for ring & spark, slight lag)
+            let smoothX = mouseX;
+            let smoothY = mouseY;
+
+            // trail array (stores x, y, element, creation timestamp)
+            let trailDots = [];
+
+            // ----- init trail elements (hidden initially) -----
+            for (let i = 0; i < TRAIL_LENGTH; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'trail-dot';
+                dot.style.opacity = '0';       // hide until used
+                dot.style.width = '10px';
+                dot.style.height = '10px';
+                // vary sizes a bit for organic feel
+                const size = 6 + Math.random() * 8; // 6-14px
+                dot.style.width = size + 'px';
+                dot.style.height = size + 'px';
+                dot.style.background = `radial-gradient(circle, #c0e4ff ${Math.random() * 40 + 20}%, #2f7eff 90%)`;
+                trailContainer.appendChild(dot);
+                trailDots.push({
+                    el: dot,
+                    x: mouseX,
+                    y: mouseY,
+                    age: 0,
+                    timestamp: performance.now(),
+                    active: false,
+                });
+            }
+
+            // ----- helper: update cursor positions -----
+            function updateCursorPositions() {
+                // core: immediate, no lag (raw mouse)
+                core.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+
+                // ring: smooth follow (lerp 0.18)
+                smoothX += (mouseX - smoothX) * 0.18;
+                smoothY += (mouseY - smoothY) * 0.18;
+                ring.style.transform = `translate(${smoothX}px, ${smoothY}px) translate(-50%, -50%) rotate(0deg)`;
+
+                // spark: extra smooth with offset for "orbit" effect
+                // we make it orbit around the smoothed position using sin/cos based on time
+                const time = performance.now() / 300; // speed
+                const orbitRadius = 16; // px
+                const offsetX = Math.sin(time) * orbitRadius;
+                const offsetY = Math.cos(time * 1.3) * orbitRadius; // slightly different freq
+
+                // spark position based on smoothed + orbit
+                const sparkX = smoothX + offsetX;
+                const sparkY = smoothY + offsetY;
+                spark.style.transform = `translate(${sparkX}px, ${sparkY}px) translate(-50%, -50%)`;
+                // also add a little scale pulse
+                const scale = 0.9 + Math.sin(time * 2) * 0.2;
+                spark.style.width = (6 * scale) + 'px';
+                spark.style.height = (6 * scale) + 'px';
+            }
+
+            // ----- update trail dots -----
+            function updateTrail(now) {
+                // shift all trail data: each dot follows the previous target (like a chain)
+                // we use a simple approach: every frame, set the first dot to mouse position,
+                // then each following dot moves toward the one before it.
+                // but we also need lifetime management: we activate dots sequentially when moving.
+
+                // we'll instead implement a "history buffer" approach: store mouse positions
+                // but since we have limited dots, we can shift them.
+
+                // Better: we make an array of target positions (the trailDots themselves store x,y)
+                // and we propagate: dot[0] follows mouse with lerp, dot[1] follows dot[0], etc.
+                // that gives a beautiful smooth snake. We'll do that.
+
+                // however, we also want them to fade based on distance/time? 
+                // Let's keep them always visible but with opacity based on index? 
+                // To make it unique: dots get smaller and more transparent further back.
+
+                // propagate positions with lerp factors that increase for later dots (more lag)
+                // dot 0 is closest to cursor, dot N is furthest (slowest)
+                const baseLerp = 0.42; // quite fast for first dot
+
+                // Update from last to first? No — we update from first to last, because each dot
+                // needs the updated position of the previous one. So we update index 0 first.
+                for (let i = 0; i < trailDots.length; i++) {
+                    const dot = trailDots[i];
+                    let targetX, targetY;
+
+                    if (i === 0) {
+                        // first dot follows the mouse with a bit of lag
+                        targetX = mouseX;
+                        targetY = mouseY;
+                    } else {
+                        // follow the previous dot
+                        targetX = trailDots[i - 1].x;
+                        targetY = trailDots[i - 1].y;
+                    }
+
+                    // lerp factor: later dots move slower (more lag)
+                    const lerpFactor = baseLerp * (1 - i * 0.05); // gradually slower
+                    // but ensure not too small
+                    const safeLerp = Math.max(0.08, lerpFactor);
+
+                    // update dot position
+                    dot.x += (targetX - dot.x) * safeLerp;
+                    dot.y += (targetY - dot.y) * safeLerp;
+
+                    // apply position to element
+                    dot.el.style.transform = `translate(${dot.x}px, ${dot.y}px) translate(-50%, -50%)`;
+
+                    // opacity based on index: first dot bright, later dimmer
+                    const indexFactor = 1 - i / (trailDots.length + 1); // 0.9..0.2
+                    const opacity = Math.max(0.15, indexFactor * 0.9);
+                    dot.el.style.opacity = opacity;
+
+                    // size scaling: first dot largest, tapering
+                    const sizeScale = 1 - i * 0.055; // from 1 down to ~0.25
+                    const baseSize = 10; // will be overridden by stored style? better use fixed base
+                    // we can set using scale transform instead? easier: update width/height based on index
+                    // but we already set random sizes initially. Let's override to keep consistent taper.
+                    const newSize = Math.max(3, 12 * sizeScale);
+                    dot.el.style.width = newSize + 'px';
+                    dot.el.style.height = newSize + 'px';
+                }
+            }
+
+            // ----- animation loop -----
+            function animate() {
+                const now = performance.now();
+
+                // update main cursor elements
+                updateCursorPositions();
+
+                // update trail positions
+                updateTrail(now);
+
+                requestAnimationFrame(animate);
+            }
+
+            // ----- mouse move listener (track raw coordinates) -----
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+
+                // also add a tiny "click" feedback? not needed.
+            });
+
+            // also on touch devices? optional, but we focus on mouse.
+            // reset mouse position on mouseleave? we can keep it last known.
+
+            // on window resize, keep cursor inside (no big deal)
+
+            // optional: change core size when mouse pressed (just for fun)
+            window.addEventListener('mousedown', () => {
+                core.style.width = '38px';
+                core.style.height = '38px';
+                core.style.background = 'rgba(210, 240, 255, 1)';
+                ring.style.borderColor = 'rgba(200, 230, 255, 0.9)';
+            });
+
+            window.addEventListener('mouseup', () => {
+                core.style.width = '24px';
+                core.style.height = '24px';
+                core.style.background = 'rgba(170, 220, 255, 0.9)';
+                ring.style.borderColor = 'rgba(140, 210, 255, 0.5)';
+            });
+
+            // start the loop
+            animate();
+
+            // ensure initial smooth values are set
+            smoothX = mouseX;
+            smoothY = mouseY;
+
+            // trigger a small initial trail positioning
+            for (let dot of trailDots) {
+                dot.x = mouseX;
+                dot.y = mouseY;
+                dot.el.style.opacity = '0';
+            }
+
+            // small hack: show trail after a tiny delay to avoid initial flash
+            setTimeout(() => {
+                for (let dot of trailDots) {
+                    dot.el.style.opacity = '0.7';
+                }
+            }, 200);
+
+            // also handle mouse leave/enter? we keep default.
+            // when mouse leaves window, we could hide, but nice to keep.
+        })();
+    </script>
+</body>
+</html>
