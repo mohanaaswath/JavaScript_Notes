@@ -1,0 +1,26 @@
+<!--Write a program to differenciate between var,let and constant-->
+<!DOCTYPE html>
+<html>
+<head>
+        <title>Var, Let and Const Example</title>
+    </head>
+    <body>
+        <script>
+            // Using var
+        var x = 10;
+        console.log("Initial value of x (var): " + x);
+        x = 20; // Reassigning value
+        console.log("Reassigned value of x (var): " + x);
+
+        // Using let
+        let y = 30;
+        console.log("Initial value of y (let): " + y);
+        y = 40; // Reassigning value
+        console.log("Reassigned value of y (let): " + y);
+
+        // Using const
+        const z = 50;
+        console.log("Initial value of z (const): " + z);
+        // z = 60; // Uncommenting this line will cause an error because const cannot be reassigned
+    </script>
+</html>

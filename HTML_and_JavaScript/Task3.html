@@ -1,0 +1,102 @@
+﻿<!--.create a calculator using event to count add , mul division and subtraction-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Event Calculator</title>
+  <style>
+    :root { color-scheme: light; --ink: #18233b; --muted: #65718a; --blue: #4f46e5; --line: #e4e9f2; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; padding: 32px 18px; display: grid; place-items: center; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: linear-gradient(135deg,#eef2ff,#f8fafc 55%,#ecfeff); }
+    main { width: min(100%, 520px); }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem,6vw,2.7rem); letter-spacing: -.04em; }
+    .intro { margin: 0 0 22px; color: var(--muted); }
+    .calculator { padding: 24px; background: white; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 16px 45px #24304a12; }
+    label { display: block; margin: 14px 0 6px; font-weight: 650; }
+    input { width: 100%; padding: 12px 14px; border: 1px solid #d6ddeb; border-radius: 10px; font: inherit; }
+    input:focus, button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+    .operations { display: grid; grid-template-columns: repeat(4,1fr); gap: 9px; margin-top: 18px; }
+    button { padding: 11px 8px; border: 1px solid var(--blue); border-radius: 10px; color: white; background: var(--blue); font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { filter: brightness(.92); }
+    button.secondary { color: var(--ink); background: white; border-color: var(--line); }
+    #result { min-height: 56px; margin: 18px 0 0; padding: 14px; border-radius: 12px; color: #3730a3; background: #eef2ff; font-weight: 700; overflow-wrap: anywhere; }
+    #result.error { color: #991b1b; background: #fef2f2; }
+    .hint { margin: 12px 0 0; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 390px) { .calculator { padding: 18px; } .operations { grid-template-columns: repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Event Calculator</h1>
+    <p class="intro">Enter two numbers and choose an operation. Each button uses a JavaScript <code>click</code> event.</p>
+    <section class="calculator" aria-label="Calculator">
+      <label for="num1">First number</label>
+      <input type="number" id="num1" step="any" placeholder="For example, 24">
+      <label for="num2">Second number</label>
+      <input type="number" id="num2" step="any" placeholder="For example, 6">
+      <div class="operations" aria-label="Arithmetic operations">
+        <button type="button" data-operation="add" aria-label="Add">+ Add</button>
+        <button type="button" data-operation="subtract" aria-label="Subtract">− Subtract</button>
+        <button type="button" data-operation="multiply" aria-label="Multiply">× Multiply</button>
+        <button type="button" data-operation="divide" aria-label="Divide">÷ Divide</button>
+      </div>
+      <p id="result" aria-live="polite">Your result will appear here.</p>
+      <button type="button" id="clearButton" class="secondary">Clear</button>
+      <p class="hint">Tip: You can use decimal numbers and negative numbers.</p>
+    </section>
+  </main>
+  <script>
+    const firstInput = document.getElementById("num1");
+    const secondInput = document.getElementById("num2");
+    const result = document.getElementById("result");
+
+    function calculate(operation) {
+      // Check the input strings so that 0 is accepted as a valid number.
+      if (firstInput.value.trim() === "" || secondInput.value.trim() === "") {
+        showResult("Please enter both numbers.", true);
+        return;
+      }
+
+      const first = Number(firstInput.value);
+      const second = Number(secondInput.value);
+      let answer;
+
+      switch (operation) {
+        case "add": answer = first + second; break;
+        case "subtract": answer = first - second; break;
+        case "multiply": answer = first * second; break;
+        case "divide":
+          if (second === 0) {
+            showResult("Cannot divide by zero. Enter a non-zero second number.", true);
+            return;
+          }
+          answer = first / second;
+          break;
+        default:
+          showResult("Choose a valid operation.", true);
+          return;
+      }
+
+      showResult(`Result: ${answer}`);
+    }
+
+    function showResult(message, isError = false) {
+      result.textContent = message;
+      result.classList.toggle("error", isError);
+    }
+
+    document.querySelectorAll("[data-operation]").forEach((button) => {
+      button.addEventListener("click", () => calculate(button.dataset.operation));
+    });
+
+    document.getElementById("clearButton").addEventListener("click", () => {
+      firstInput.value = "";
+      secondInput.value = "";
+      showResult("Your result will appear here.");
+      firstInput.focus();
+    });
+  </script>
+</body>
+</html>

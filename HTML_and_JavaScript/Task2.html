@@ -1,0 +1,133 @@
+﻿<!--list down all the event and create a program-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Events Playground</title>
+  <style>
+    :root { color-scheme: light; --ink: #18233b; --muted: #65718a; --blue: #4f46e5; --line: #e4e9f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 36px 18px; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: linear-gradient(135deg,#eef2ff,#f8fafc 55%,#ecfeff); }
+    main { max-width: 980px; margin: auto; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem,5vw,3rem); letter-spacing: -.04em; }
+    h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    p { color: var(--muted); }
+    .layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .card { padding: 22px; background: white; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 35px #24304a0c; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+    button, input, select { font: inherit; border: 1px solid #d6ddeb; border-radius: 10px; padding: 10px 13px; }
+    button { color: white; background: var(--blue); border-color: var(--blue); cursor: pointer; font-weight: 650; }
+    button:hover { filter: brightness(.92); }
+    button.secondary { color: var(--ink); background: white; border-color: var(--line); }
+    input, select { max-width: 100%; background: white; }
+    input:focus, select:focus, button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+    #hoverBox { display: grid; place-items: center; min-height: 100px; margin: 12px 0; color: #3730a3; background: #eef2ff; border: 2px dashed #a5b4fc; border-radius: 12px; transition: .2s; }
+    #hoverBox.active { color: white; background: var(--blue); transform: scale(1.02); }
+    #keyStatus, #formStatus { min-height: 24px; color: var(--muted); }
+    #log { height: 230px; overflow: auto; padding: 12px; margin: 0; background: #101827; color: #dbeafe; border-radius: 12px; font: 13px/1.65 ui-monospace, monospace; }
+    .event-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .event-groups h3 { margin: 0 0 5px; font-size: .95rem; }
+    .event-groups p { margin: 0; font-size: .88rem; }
+    code { color: #4338ca; }
+    .hint { font-size: .9rem; }
+    @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } .event-groups { grid-template-columns: 1fr; } body { padding-top: 22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>JavaScript Events Playground</h1>
+      <p>Try the controls, then watch the event log. Events let JavaScript respond when a user or browser does something.</p>
+    </header>
+
+    <section class="layout" aria-label="Interactive event examples">
+      <div class="card">
+        <h2>Try these events</h2>
+        <div class="controls">
+          <button id="clickButton">Click me</button>
+          <button id="doubleButton" class="secondary">Double-click me</button>
+        </div>
+        <div id="hoverBox" tabindex="0">Move your pointer over me</div>
+        <label for="nameInput">Input event (updates as you type)</label>
+        <div class="controls"><input id="nameInput" type="text" placeholder="Type your name"></div>
+        <label for="topicSelect">Change event (choose an option)</label>
+        <div class="controls">
+          <select id="topicSelect">
+            <option value="">Choose a topic</option>
+            <option>Mouse events</option><option>Keyboard events</option><option>Form events</option>
+          </select>
+        </div>
+        <p id="keyStatus" aria-live="polite">Keyboard event: press any key while focused here.</p>
+        <div id="keyArea" tabindex="0" class="controls" style="min-height:48px;padding:10px;background:#f8fafc;border-radius:10px">Focus here, then press a key</div>
+        <form id="demoForm">
+          <label for="emailInput">Submit event</label>
+          <div class="controls"><input id="emailInput" type="email" placeholder="name@example.com" required><button type="submit">Submit form</button></div>
+        </form>
+        <p id="formStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="card">
+        <h2>Live event log</h2>
+        <p class="hint">The newest event appears first.</p>
+        <ol id="log" aria-live="polite" aria-label="Event log"></ol>
+        <div class="controls"><button id="clearButton" class="secondary">Clear log</button></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>Common browser events</h2>
+      <div class="event-groups">
+        <div><h3>Mouse and pointer</h3><p><code>click</code>, <code>dblclick</code>, <code>mousedown</code>, <code>mouseup</code>, <code>mousemove</code>, <code>mouseover</code>, <code>mouseout</code>, <code>mouseenter</code>, <code>mouseleave</code>, <code>contextmenu</code>, <code>pointerdown</code>, <code>pointerup</code>, <code>pointermove</code></p></div>
+        <div><h3>Keyboard</h3><p><code>keydown</code>, <code>keyup</code></p></div>
+        <div><h3>Forms and focus</h3><p><code>input</code>, <code>change</code>, <code>submit</code>, <code>reset</code>, <code>focus</code>, <code>blur</code>, <code>focusin</code>, <code>focusout</code>, <code>invalid</code>, <code>select</code></p></div>
+        <div><h3>Page and window</h3><p><code>DOMContentLoaded</code>, <code>load</code>, <code>beforeunload</code>, <code>resize</code>, <code>scroll</code>, <code>online</code>, <code>offline</code>, <code>hashchange</code>, <code>popstate</code></p></div>
+        <div><h3>Touch and drag</h3><p><code>touchstart</code>, <code>touchmove</code>, <code>touchend</code>, <code>dragstart</code>, <code>dragover</code>, <code>drop</code>, <code>dragend</code></p></div>
+        <div><h3>Media and clipboard</h3><p><code>play</code>, <code>pause</code>, <code>ended</code>, <code>volumechange</code>, <code>copy</code>, <code>cut</code>, <code>paste</code></p></div>
+      </div>
+      <p class="hint">There are many more specialized events. These are common examples; the events available depend on the element and browser feature.</p>
+    </section>
+  </main>
+
+  <script>
+    const log = document.getElementById("log");
+    function record(eventName, details = "") {
+      const item = document.createElement("li");
+      item.textContent = `${new Date().toLocaleTimeString()} — ${eventName}${details ? `: ${details}` : ""}`;
+      log.prepend(item);
+      while (log.children.length > 30) log.lastElementChild.remove();
+    }
+
+    document.getElementById("clickButton").addEventListener("click", () => record("click", "Button clicked"));
+    document.getElementById("doubleButton").addEventListener("dblclick", () => record("dblclick", "Button double-clicked"));
+
+    const hoverBox = document.getElementById("hoverBox");
+    hoverBox.addEventListener("mouseenter", () => { hoverBox.classList.add("active"); record("mouseenter", "Pointer entered the box"); });
+    hoverBox.addEventListener("mouseleave", () => { hoverBox.classList.remove("active"); record("mouseleave", "Pointer left the box"); });
+
+    document.getElementById("nameInput").addEventListener("input", (event) => record("input", `Current text: ${event.target.value || "(empty)"}`));
+    document.getElementById("topicSelect").addEventListener("change", (event) => record("change", event.target.value || "Selection cleared"));
+
+    const keyArea = document.getElementById("keyArea");
+    keyArea.addEventListener("keydown", (event) => {
+      const message = `keydown — ${event.key}`;
+      document.getElementById("keyStatus").textContent = `Keyboard event: ${event.key}`;
+      record("keydown", event.key);
+    });
+    keyArea.addEventListener("keyup", (event) => record("keyup", event.key));
+    keyArea.addEventListener("focus", () => record("focus", "Keyboard area focused"));
+    keyArea.addEventListener("blur", () => record("blur", "Keyboard area lost focus"));
+
+    document.getElementById("demoForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = document.getElementById("emailInput").value;
+      document.getElementById("formStatus").textContent = `Form submitted for ${email}`;
+      record("submit", `Form submitted for ${email}`);
+    });
+    document.getElementById("clearButton").addEventListener("click", () => { log.replaceChildren(); record("log", "Log cleared"); });
+    document.addEventListener("DOMContentLoaded", () => record("DOMContentLoaded", "HTML is ready"));
+  </script>
+</body>
+</html>
