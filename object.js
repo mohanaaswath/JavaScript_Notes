@@ -111,3 +111,21 @@ shoppingCart.addItem("Sneakers", 79.99);
 shoppingCart.showCart();
 shoppingCart.removeItem("Jeans");
 shoppingCart.showCart();
+
+// Object method shorthand (modern JavaScript)
+const modernObject = {
+    name: "Modern Object",
+    
+    // Old way to write methods
+    oldMethod: function() {
+        return "This is the old way";
+    },
+    
+    // New shorthand way (same functionality)
+    newMethod() {
+        return "This is the new way";
+    }
+};
+
+console.log(modernObject.oldMethod());
+console.log(modernObject.newMethod());
