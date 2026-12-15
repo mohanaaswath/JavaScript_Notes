@@ -129,3 +129,4 @@ const modernObject = {
 
 console.log(modernObject.oldMethod());
 console.log(modernObject.newMethod());
+
