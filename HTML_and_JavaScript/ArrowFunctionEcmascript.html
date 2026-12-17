@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Function</h1>
+<p>This demonstrates a regular function, NOT an arrow function.</p>
+<p id="demo"></p>
+<p1 id="demo1"></p1>
+<h3 id="demo2" style="color: royalblue ;"></h3>
+<h2 id="demo3" style="color:red;"></h2>
+<h4 id="demo4" style="color:seagreen;"></h4>
+<h5 id="demo5" style="color:seagreen;"></h5>
+<h1>Arrow functions allow us to write shorter function syntax:</h1>
+<script>
+ function hello(val) {
+   return "Hello World!" + val ;
+ }           
+ 
+
+helloBesant = (val) => {
+  return "This is Besant Technologies!" + val;
+}
+
+helloparameter = (val) => "Hello " + val;
+
+helloparameterone = val => "Hello " + val;
+
+helloSameer =() => "Hello Sameer Biswal"
+
+
+document.getElementById("demo").innerHTML = hello("Mohan");
+document.getElementById("demo1").innerHTML = helloSameer();
+document.getElementById("demo2").innerHTML = helloBesant();
+document.getElementById("demo5").innerHTML = helloparameter();
+document.getElementById("demo3").innerHTML = helloparameter("World");
+document.getElementById("demo4").innerHTML = helloparameterone("Mohan");
+
+</script>
+</body>
+</html>

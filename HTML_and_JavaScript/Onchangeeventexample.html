@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<body>
+<label style="background-color:red ;">Enter your Firstname:</label> <input type="text" id="fname">
+<br>
+<br>
+<label style="color:blue">Enter your Lastname:</label> <input type="text" id="Lname">
+<br>
+<br>
+<label style="color:dark">Enter your Address:</label> 
+<input type="text" onfocus="myFocusFunction(this)">
+<br>
+<br>
+<label>Another Textbox:</label>
+<input type="text" id="keyid" onkeydown="mykeyFunction()">
+
+
+<h1 id="demo">Mouse over Here for Besant Technologies...</h1>
+
+<script>
+document.getElementById("fname").onchange = function() {myFunction()};
+
+document.getElementById("Lname").onchange = function() {myNameFunction()};
+
+function myFunction() {
+  var x = document.getElementById("fname");
+  x.value = x.value.toUpperCase();
+}
+
+function myNameFunction() {
+  var x = document.getElementById("Lname");
+  x.value = x.value.toLowerCase();
+}
+
+function mouseOver() {
+  document.getElementById("demo").style.color = "red";
+}
+
+function mouseOut() {
+  document.getElementById("demo").style.color = "blue";
+}
+
+function mykeyFunction(){
+  alert("You Enter a Key .....");
+}
+
+function myFocusFunction(x){
+  x.style.background ="lightgreen";
+}
+
+// It is not fired for all keys (like ALT, CTRL, SHIFT, ESC) in all browsers.
+
+// To detect if the user presses a key, always use the onkeydown event. It works for all keys.
+
+document.getElementById("demo").onmouseover = function() {mouseOver()};
+
+
+document.getElementById("demo").onmouseout = function() {mouseOut()};
+
+</script>
+<button style="background: darkcyan;" ondblclick=this.innerHTML=Date()>The time is?</button>
+
+</body>
+</html>

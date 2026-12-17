@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>JavaScript Hoisting</h2>
+<p>With <b>let</b>, you cannot use a variable before it is declared.</p>
+<p id="p1"></p>
+<p id="p2"></p>
+<script>
+try {
+ let carName = "bmw";
+    carName = "Saab";
+
+console.log(carName);
+
+ let x ;
+  //console.log(x);
+ 
+  // let carName = "Benz";
+  // let carName="BMW";
+  console.log(x);
+}
+catch(err) {
+  document.getElementById("p1").innerHTML = err;
+}
+</script>
+</body>
+</html>

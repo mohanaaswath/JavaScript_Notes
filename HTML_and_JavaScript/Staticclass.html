@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>JavaScript Class Static Methods</h2>
+<p>A static method is created with the "static" keyword, and you can only call the method on the class itself.</p>
+<p id="demo"></p>
+<p id="demotrail"></p>
+<script>
+  class Car { 
+  constructor(name,age,cls){
+      this.Myname = name;
+      this.Myage = age;
+      this.Mycls = cls;
+    }
+
+  static TrailName() 
+  {
+    return " My Name is Sameer";   /// instance method 
+  }
+
+}
+
+  //let myCar = new Car(); 
+  //let myCar1 = new Car(); // object 
+// Car.TrailName();
+// You can call 'hello()' on the Car Class:
+document.getElementById("demo").innerHTML = Car.TrailName();
+//document.getElementById("demo").innerHTML = myCar1.TrailName();
+// document.getElementById("demo").innerHTML = Car.TrailName();
+//document.getElementById("demo").innerHTML = myCar.TrailName();
+//console.log(myCar);
+ //document.getElementById("demotrail").innerHTML = myCar.TrailName();  
+ //not in here as its static and the method is static method 
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1 style="color: mediumvioletred;"> its just a Function</h1>
+<p>This demonstrates a regular function, NOT an arrow function.</p>
+<p id="demo"></p>
+<p id="demo1"></p>
+<p id="p1"></p>
+<p id="p2"></p>
+<p id="p3"></p>
+<p id="p4"></p>
+<style>
+  #demo{
+    background-color: royalblue ;
+  }
+  body{
+  background-image: url('file:///D:/SAMReact/image/trai/image.jpg');
+  background-repeat: no-repeat;
+  background-size: auto;
+  }
+  
+</style> 
+<script>
+Name = function () {
+  return "Hello Mohan";
+}
+document.getElementById("demo").innerHTML = Name();
+
+
+FirstName = () => {
+  return "Hello Mohan  ......!";
+}
+
+document.getElementById("p1").innerHTML = FirstName();
+
+
+
+hello = () => "Hello Mohan!";
+
+document.getElementById("p2").innerHTML = hello();
+
+ 
+   
+hello = (val) => "Hello " + val;
+document.getElementById("demo1").innerHTML = hello("World");
+
+</script>
+</body>
+</html>

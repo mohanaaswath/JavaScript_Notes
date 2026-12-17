@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Strings</h1>
+<h2>The slice() Method</h2>
+<p>The sliced (extracted) part of the string is:</p>
+<p id="demo"></p>
+<p id ="demo2"></p>
+<p id ="demo3"></p>
+<p id ="demo4"></p>
+<p id ="demo5"></p>
+<p id = "Name"></p>
+<!-- substring() is similar to slice().
+The difference is that start and end values less than 0 are treated as 0 in substring(). -->
+<p id="demoagain"></p>
+<p id="P1"></p>
+<script>
+let institute ="Besant,Jspider,ABC";
+let Nameagain ="Besant,Jspider,ABC";
+let Name = "Sameer,Ranjan, Biswal";
+let part = institute.slice(-5);
+let part2=  Name.slice(-7); 
+let part3= Nameagain.substring(-5);
+document.getElementById("demo").innerHTML = part; 
+document.getElementById("demo2").innerHTML = part2;
+document.getElementById("demo3").innerHTML = part3;
+
+let text = "Please,locate where this place occurs!";
+let FindingLetter = text.search("locate");
+document.getElementById("demo4").innerHTML = FindingLetter; 
+
+
+let textnew = "Please visit besant and EC Phase2!" 
+document.getElementById("demoagain").innerHTML =
+textnew.replace(/Besant/i,"Electronic city Phase1"); 
+
+
+let text1 = "I love cats very easy to love and its very popular."
+
+text1 = text1.replace(/cats/i,"Dogs");
+
+document.getElementById("Name").innerHTML = text1;
+</script>
+</script>
+
+</body>
+</html>

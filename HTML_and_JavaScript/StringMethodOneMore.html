@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript String Methods</h1>
+<p>Convert string to upper case:</p>
+<button onclick="Sameer()">Try it</button>
+<button onclick="Biswal()">Try</button>
+<p id="demo">Hello World!</p>
+<p id="demo1">Hello Javacsript!</p>
+<p id="P1"></p>
+<p id="P2"></p>
+<p id="P3"></p>
+<p id="P4"></p>
+<script>
+function Sameer() {
+  let text = document.getElementById("demo").innerHTML;
+  document.getElementById("demo").innerHTML =
+  text.toUpperCase();
+}
+
+function Biswal()
+{
+    let textanother = document.getElementById("demo1").innerHTML;
+  document.getElementById("demo1").innerHTML =
+  textanother.toLowerCase();
+}
+ 
+let text1 = "Sameer";
+let text2 = "Biswal!";
+let text3 = text1.concat(" @",text2);
+//let text3 = text1 + " @" + text2;
+document.getElementById("P1").innerHTML = text3;
+
+
+let Name1 = "         SameerBiswal!     ";
+let Name2 = Name1.trim();
+
+document.getElementById("P2").innerHTML =
+"Length Name1 = " + Name1.length + "<br>Length text2 = " + Name2.length;
+
+
+let Name3 = "     SameerBiswal!         ";
+let Name4 = Name3.trimStart();
+document.getElementById("P3").innerHTML =
+"Length Name3 = " + Name3.length + "<br>Length Name4 = " + Name4.length;
+
+
+let Name5 = "     Sameer React!     ";
+let Name6 = Name5.trimEnd();
+document.getElementById("P4").innerHTML =
+"Length Name5 = " + Name5.length + "<br>Length Name6 = " + Name6.length;
+
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<html>
+<body>
+<h2>JavaScript Objects</h2>
+<p id="demo"></p>
+<script>
+
+function Person(first, last, age, eye) {
+  this.firstName = first;
+  this.lastName = last;
+  this.age = age;
+  this.eyeColor = eye;
+}
+
+Person.prototype.FullnameDetails = function() {
+  return this.firstName + " " + this.lastName  + this.age; 
+};
+
+// Person.prototype.institute = "Besant";
+
+const MyName = new Person("Sameer", "Biswal", 30, "Black");
+document.getElementById("demo").innerHTML =
+"My Name is " + MyName.FullnameDetails() ;
+</script>
+</body>
+</html>

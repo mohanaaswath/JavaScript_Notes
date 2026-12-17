@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>JavaScript Objects</h2>
+<p>Display object properties:</p>
+<p id="demo"></p>
+<script>
+const person = {
+  name: "Sameer",
+  age: 31,
+  city: "EcBangalore",
+  country: " India "
+};
+
+let txt = "";
+for (let x in person) 
+{
+  txt = txt +person[x] + " ";
+  
+};
+document.getElementById("demo").innerHTML = txt;
+</script>
+
+</body>
+</html>

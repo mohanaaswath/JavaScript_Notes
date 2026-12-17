@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>The JavaScript <i>this</i> Keyword</h1>
+<p>In this example, <b>this</b> refers to the <b>person</b> object.</p>
+<p>Because <b>fullName</b> is a method of the person object.</p>
+<p id="demo"></p>
+<p id="demotrail"></p>
+<script>
+// Create an object:
+const person = {
+  firstName: "Sameer",
+  lastName: "Biswal",
+  id: 5566,
+  Address:"EC"
+};
+
+// Display data from the object:
+let txt = "";
+for (let x in person) {
+txt += person[x] + " ";
+};
+document.getElementById("demo").innerHTML = txt;
+document.getElementById("demotrail").innerHTML = Object.values(person);
+</script>
+</body>
+</html>

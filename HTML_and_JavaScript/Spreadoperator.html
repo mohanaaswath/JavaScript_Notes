@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+const myVehicle = {
+  brand: 'RE',
+  model: '2023',
+  CC: '250CC'
+}
+
+const updateMyVehicle = {
+  type: 'car',
+  year: 2021, 
+  color: 'yellow'
+}
+
+const Purchase = {
+  Price: '285000'
+}
+
+const Rating = {
+  ProvideRating: '*****'
+}
+
+
+const myUpdatedVehicle = {...myVehicle, ...updateMyVehicle,...Purchase, ...Rating}
+
+//Check the result object in the console:
+console.log(myUpdatedVehicle);
+
+</script>
+
+<p>Press F12 and see the result object in the console view.</p>
+</body>
+</html>

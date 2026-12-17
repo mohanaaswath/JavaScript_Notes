@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1 id="demo"></h1>
+<script>
+
+function Login() {
+  document.getElementById("demo").innerHTML = "Welcome to Besant Technologies!";
+}
+
+function LoginFailure() {
+  document.getElementById("demo").innerHTML = "Username or Password wrong";
+}
+
+// let userName= "Sameer";
+// let Pwd ="Biswal"
+
+let validation = true;
+console.log(validation);
+// if(validation==true){
+//   login();
+// }
+// else{
+//   LoginFailure();
+// }
+
+ validation ? Login() : LoginFailure(); 
+let score = "";
+let grade = score > 30 ? 'Fail' : score > 70 ? 'good': 
+score > 60 ? 'outstanding' : score > 80 ? 'better' : 'A';
+console.log(grade); 
+
+</script>
+<p>Try changing the "validation" variable to false, and run the code to see what happens.</p>
+</body>
+</html>

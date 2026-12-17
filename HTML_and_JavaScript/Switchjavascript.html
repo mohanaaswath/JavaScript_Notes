@@ -1,0 +1,39 @@
+<html>
+<head>
+   <script type = "text/javascript">
+           function validate()
+           {
+            let grade = document.getElementById('txtValue').value;
+              document.write("Entering switch block<br />");
+
+            switch (grade) {
+               case 'A': document.write("Good job<br />");
+               break;
+
+               case 'B': document.write("Pretty good<br />");
+               break;
+
+               case 'C': document.write("Passed<br />");
+               break;
+
+               case 'D': document.write("Not so good<br />");
+               break;
+
+               case 'F': document.write("Failed<br />");
+               console.log(function() {})
+               break;
+
+               default: document.write("Unknown grade<br />");
+            }
+            document.write("Exiting switch block");
+
+           }   
+      </script>
+</head>
+   <body>      
+      
+      <input type="text" name="Value" id="txtValue">
+    <button type="button" onclick="validate()" id="btnValidate">Click Me!</button>        
+      <p>Set the variable to different value and then try...</p>
+   </body>
+</html>

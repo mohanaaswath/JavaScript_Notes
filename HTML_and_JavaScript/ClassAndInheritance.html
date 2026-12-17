@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <p id="demo"></p>
+  <p id="demotrail"></p>
+  <p id="demotrail1"></p>
+<script>
+   class Students{ 
+    constructor (name,age,cls){
+      this.Myname = name;
+      this.Myage = age; 
+      this.Mycls = cls;
+    }
+biodata()
+    {
+      return this.Myname + " @ " +  this.Myage + " @ " + this.Mycls;
+    }
+  
+  }
+  
+  
+  
+class player extends Students{
+   constructor(name,age,cls,danceform){
+    super(name,age,cls);
+    this.Mydanceform = danceform ;
+   }
+
+   Dancer()
+   {
+      return this.biodata() + "<br>"  +  "i Played a " + this.Mydanceform;
+   }
+}
+  let obj1 = new player("Xyz");
+  let obj2 = new player("Sam",29,"FE","Cantpry");
+  let obj3 = new Students("Sameer",30,"BE@EEE","12345");
+
+document.getElementById("demo").innerHTML = obj1.Dancer();
+document.getElementById("demotrail").innerHTML = obj2.Dancer();
+document.getElementById("demotrail1").innerHTML = obj3.biodata();
+
+console.log(obj2);
+console.log(obj1);
+console.table(obj1,obj2);
+</script>
+
+</body>
+</html> 

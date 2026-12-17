@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Strings</h1>
+<p id="demo" style="background-color: blueviolet;"></p>
+<h2 id="demo1" style="background-color:skyblue ;"></h2>
+<p id="LastIndex"></p>
+<p id="FirstIndex"></p>
+<script>
+let answer1 = "It's all right";
+let answer2 = "He is called 'Sam'";
+let answer3 = 'He is called "Sameer"';
+ 
+document.getElementById("demo").innerHTML =
+answer1 + "<br>" + answer2 + "<br>" + answer3; 
+
+
+
+let text = "ABCDEFGHJLMNOPQRSTUVWXYZ";
+document.getElementById("demo1").innerHTML = text.length;
+
+
+
+let textcountry = 
+"CountryName IndiaCalledPopulatedCountry'India'!";
+
+let Lastindex = textcountry.lastIndexOf("try");
+let Firstindex= textcountry.indexOf("try");
+
+document.getElementById("FirstIndex").innerHTML = Firstindex;
+document.getElementById("LastIndex").innerHTML = Lastindex;
+
+
+</script>
+</body>
+</html>
